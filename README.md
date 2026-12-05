@@ -10,11 +10,9 @@ Juego educativo de **memorama** y **lotería** basado en la tabla periódica, pe
 </p>
 
 - **Memorama** con modos: toda la tabla, por columna y por periodo.
-- **Máximo 12 pares** por partida y **comodín** cuando el grupo tiene un número impar de elementos.
 - **Lotería**: baraja aleatoria con historial y tablas de 20 cartas exportables a **PNG** y **PDF** tamaño carta.
-- **Audio local** con el nombre de cada carta, **fanfarria al ganar** y opción para silenciarlo.
 - **Sin anuncios, sin registro y sin recopilación de datos**.
-- Interfaz en español, minimalista, vertical y con tipografía Nunito incluida localmente.
+- Interfaz en español
 
 ## Licencia
 
