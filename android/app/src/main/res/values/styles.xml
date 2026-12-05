@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Memorama" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#d3e8f7</item>
+        <item name="android:navigationBarColor">#a9d2ef</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

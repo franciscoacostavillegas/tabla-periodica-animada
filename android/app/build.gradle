@@ -1,0 +1,95 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Raíz del repositorio (donde viven index.html, Cartas/ y audio/).
+def webRoot = rootProject.projectDir.parentFile
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    namespace 'com.francisco.memorama'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.francisco.memorama"
+        minSdk 23
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+    }
+
+    // Firma opcional: si android/keystore.properties existe se usa para release.
+    // Para compilar sin firma (por ejemplo en CI) el APK release queda sin firmar.
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                storeFile rootProject.file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    // Los assets web se copian a build/generated/webAssets antes de empaquetar.
+    // Así no hay que duplicar Cartas/ ni audio/ dentro del proyecto Android.
+    sourceSets {
+        main {
+            assets.srcDirs = [layout.buildDirectory.dir("generated/webAssets").get().asFile]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+def webAssetsDir = layout.buildDirectory.dir("generated/webAssets")
+
+tasks.register('syncWebAssets', Copy) {
+    description = 'Copia la app web a los assets del APK.'
+    group = 'build'
+
+    from(webRoot) {
+        include 'index.html'
+        include 'privacidad.html'
+        include 'fonts.css'
+        include 'fonts/**'
+        include 'styles.css'
+        include 'app.js'
+        include 'manifest.webmanifest'
+        include 'sw.js'
+        include 'icon-192.png'
+        include 'icon-512.png'
+        include 'BrBd.png'
+        include 'Carta_volteada.png'
+        include 'Comodin.png'
+        include 'Cartas/**'
+        include 'audio/**'
+    }
+    into webAssetsDir
+}
+
+// Asegura que la copia ocurra antes de fusionar los assets de cada variante.
+tasks.matching {
+    it.name == 'preBuild' || it.name == 'mergeDebugAssets' || it.name == 'mergeReleaseAssets'
+}.configureEach {
+    dependsOn 'syncWebAssets'
+}

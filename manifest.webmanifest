@@ -1,0 +1,26 @@
+{
+  "name": "Tabla Periódica Animada - Memorama",
+  "short_name": "Memorama",
+  "description": "Juego educativo de memorama y lotería basado en la tabla periódica.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d3e8f7",
+  "theme_color": "#a9d2ef",
+  "orientation": "portrait",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

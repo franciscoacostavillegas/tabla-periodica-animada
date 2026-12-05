@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#b9d9f0">
+  <title>Aviso de privacidad - Tabla Periódica Animada</title>
+  <link rel="stylesheet" href="fonts.css">
+  <style>
+    :root {
+      --ink: #17324a;
+      --muted: #4b6478;
+      --cream: #fffaf0;
+      --blue: #d3e8f7;
+      --blue-strong: #a9d2ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #b9d9f0 0%, #d9ecf9 45%, #f4f9fd 100%);
+      color: var(--ink);
+      font-family: 'Nunito', system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 24px 16px 48px;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background: rgba(255, 250, 240, 0.96);
+      border-radius: 24px;
+      padding: 28px 24px 32px;
+      box-shadow: 0 18px 40px rgba(23, 50, 74, 0.16);
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.15; }
+    .updated { margin: 0 0 22px; color: var(--muted); font-size: 0.9rem; }
+    h2 { margin: 24px 0 8px; font-size: 1.08rem; }
+    p, li { line-height: 1.62; font-size: 0.98rem; }
+    ul { padding-left: 1.25rem; }
+    a { color: #1d5f91; }
+    .back {
+      display: inline-block;
+      margin-top: 26px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--blue-strong);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+    }
+    .note {
+      margin-top: 26px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #eef7fd;
+      border: 1px solid #c6e2f4;
+      font-size: 0.92rem;
+    }
+    footer { margin-top: 24px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Aviso de privacidad</h1>
+    <p class="updated">Tabla Periódica Animada · Versión 1.0 · Última actualización: 5 de diciembre de 2026</p>
+
+    <p><strong>Tabla Periódica Animada</strong> es un juego educativo de memorama y lotería sobre la tabla periódica. Esta aplicación <strong>no recopila, almacena ni comparte datos personales</strong> de las personas usuarias.</p>
+
+    <h2>Qué datos se usan</h2>
+    <ul>
+      <li>No hay registro, cuentas ni inicio de sesión.</li>
+      <li>No hay anuncios, analítica, rastreadores ni perfiles publicitarios.</li>
+      <li>No se accede a contactos, cámara, micrófono, ubicación ni archivos personales.</li>
+      <li>El progreso de la partida y la preferencia de sonido se mantienen solo en el dispositivo. La preferencia de sonido se guarda en el almacenamiento local del navegador o de la app (<code>localStorage</code>) y puedes borrarla eliminando los datos de la aplicación.</li>
+      <li>Los nombres de las cartas se reproducen desde archivos de audio incluidos en la propia aplicación; no se envía audio a ningún servidor.</li>
+    </ul>
+
+    <h2>Conexiones</h2>
+    <p>La aplicación Android funciona sin permiso de internet y carga todos sus recursos localmente. La versión web también incluye sus propios recursos (imágenes, audio y tipografía) y no envía datos a servicios externos. Si la versión web se aloja en un servicio como GitHub Pages, ese proveedor puede registrar datos técnicos de la visita conforme a su propia política; el juego no recibe ni utiliza esa información.</p>
+
+    <h2>Menores de edad</h2>
+    <p>El juego es apto para público general y educativo. No recopila datos de ninguna persona, incluidas niñas, niños y adolescentes.</p>
+
+    <h2>Software libre y licencia</h2>
+    <p>El proyecto se distribuye bajo la licencia <strong>GNU General Public License v3.0 (GPL-3.0)</strong>. Puedes usar, estudiar, distribuir y modificar el código, manteniendo las versiones derivadas libres y gratuitas bajo la misma licencia. El código fuente está disponible en el repositorio público del proyecto.</p>
+
+    <h2>Contacto</h2>
+    <p>Francisco Acosta · <a href="mailto:francisco.acosta@live.com">francisco.acosta@live.com</a></p>
+
+    <div class="note">
+      Esta política aplica a la aplicación <strong>Tabla Periódica Animada / Memorama</strong> para Android y a su versión web. No se comparten datos con terceros porque la aplicación no recopila datos.
+    </div>
+
+    <a class="back" href="./index.html">Volver al juego</a>
+    <footer>Creado por Francisco Acosta · @COPYLEFT</footer>
+  </main>
+</body>
+</html>
