@@ -81,6 +81,7 @@ function formatTime(totalSeconds) {
 
 /* ============ SONIDO (AUDIO LOCAL) ============ */
 let currentCardAudio = null;
+let currentFanfare = null;
 let soundEnabled = true;
 
 try {
@@ -99,9 +100,12 @@ function updateSoundButtons() {
 function setSoundEnabled(value) {
   soundEnabled = !!value;
   try { localStorage.setItem('memorama_sound', soundEnabled ? 'on' : 'off'); } catch (_) {}
-  if (!soundEnabled && currentCardAudio) {
-    currentCardAudio.pause();
-    currentCardAudio.currentTime = 0;
+  if (!soundEnabled) {
+    if (currentCardAudio) {
+      currentCardAudio.pause();
+      currentCardAudio.currentTime = 0;
+    }
+    stopFanfare();
   }
   updateSoundButtons();
 }
@@ -141,6 +145,37 @@ function speakCardName(name, key) {
     }
   } catch (_) {
     // Sin audio, no bloquear el juego
+  }
+}
+
+function stopFanfare() {
+  if (!currentFanfare) return;
+  currentFanfare.pause();
+  currentFanfare.currentTime = 0;
+  currentFanfare = null;
+}
+
+// Fanfarria de victoria del memorama (audio local, respeta el botón de sonido)
+function playFanfare() {
+  if (!soundEnabled) return;
+  try {
+    stopFanfare();
+    if (currentCardAudio) {
+      currentCardAudio.pause();
+      currentCardAudio.currentTime = 0;
+    }
+    const audio = new Audio('audio/fanfarria.mp3');
+    currentFanfare = audio;
+    audio.preload = 'auto';
+    audio.volume = 0.9;
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Si el navegador bloquea el audio, la victoria sigue funcionando
+      });
+    }
+  } catch (_) {
+    // Sin audio, no bloquear la victoria
   }
 }
 
@@ -550,6 +585,7 @@ function onWin() {
   setTimeout(() => {
     winModal.classList.add('show');
     winModal.setAttribute('aria-hidden', 'false');
+    playFanfare();
   }, 450);
 }
 
@@ -568,6 +604,7 @@ function describePoolDe() {
 function closeWinModal() {
   winModal.classList.remove('show');
   winModal.setAttribute('aria-hidden', 'true');
+  stopFanfare();
 }
 
 document.getElementById('btn-play-again').addEventListener('click', () => {

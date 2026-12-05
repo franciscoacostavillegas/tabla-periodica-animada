@@ -1,4 +1,4 @@
-const CACHE_NAME = 'memorama-v2';
+const CACHE_NAME = 'memorama-v3';
 const CORE = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const CORE = [
   './Carta_volteada.png',
   './BrBd.png',
   './Comodin.png',
+  './audio/fanfarria.mp3',
   './icon-192.png',
   './icon-512.png'
 ];
