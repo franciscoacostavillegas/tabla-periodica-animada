@@ -20,8 +20,6 @@ Código y contenido de este repositorio bajo **GNU General Public License v3.0 (
 
 La tipografía Nunito se distribuye bajo la **SIL Open Font License 1.1**; consulta [`fonts/OFL.txt`](fonts/OFL.txt).
 
-> **Antes de redistribuir**: confirma que tienes derechos sobre las imágenes de las cartas y los audios TTS incluidos. Si algún recurso proviene de terceros, su licencia debe indicarse en este repositorio.
-
 ## Autor
 
 Creado por **Francisco Acosta** · @COPYLEFT  
