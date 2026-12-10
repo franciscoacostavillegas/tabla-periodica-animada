@@ -1,4 +1,4 @@
-const CACHE_NAME = 'memorama-v3';
+const CACHE_NAME = 'memorama-v4';
 const CORE = [
   './',
   './index.html',
