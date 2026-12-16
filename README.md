@@ -5,8 +5,13 @@ Juego educativo de **memorama** y **lotería** basado en la tabla periódica, pe
 ![Icono de Tabla Periódica Animada](icon-512.png)
 
 <p align="center">
-  <img src="docs/home.png" width="260" alt="Pantalla de inicio">
-  <img src="docs/game.jpeg" width="260" alt="Tablero de memorama">
+  <img src="docs/SS1.jpeg" width="260" alt="Pantalla de inicio">
+  <img src="docs/SS2.jpeg" width="260" alt="Elección de modo de memorama">
+</p>
+
+<p align="center">
+  <img src="docs/SS3.jpeg" width="260" alt="Tablero de memorama">
+  <img src="docs/SS4.jpeg" width="260" alt="Navegación de cartas en lotería">
 </p>
 
 - **Memorama** con modos: toda la tabla, por columna y por periodo.
