@@ -3,11 +3,11 @@
 Esta carpeta reúne los materiales listos para subir la app a Google Play.
 
 ## Paquete (lo que se sube)
-- **AAB (recomendado por Play):** `../dist/play-store/TablaPeriodicaAnimada-v1.3-release.aab` (también en `publicar/dist/TablaPeriodicaAnimada-release.aab`). No se versiona en git porque los `.aab` están ignorados.
+- **AAB (recomendado por Play):** `../dist/play-store/TablaPeriodicaAnimada-v1.4-release.aab` (también en `publicar/dist/TablaPeriodicaAnimada-release.aab`). No se versiona en git porque los `.aab` están ignorados.
   - applicationId: `com.francisco.memorama`
-  - versionCode: `4`
-  - versionName: `1.3`
-  - minSdk: `23` (Android 6.0)
+  - versionCode: `5`
+  - versionName: `1.4`
+  - minSdk: `24` (Android 7.0)
   - targetSdk: `36`
   - Firmado con el certificado de carga/release (SHA-256): `5c86770f4f8d57cbb350cc0e56cc372caa7a3652ba103b4232eaa069e277983a`
 
